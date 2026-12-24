@@ -47,8 +47,8 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid
 <header><div class="w"><img id="hero" src="img/bust.webp" alt="" width="112" height="185"><h1 id="ttl">병원 의학용어 암기장</h1><p id="sub">영어를 누르면 발음을 들려줘요</p>
 <input class="js-only" data-v="words" id="find" type="search" aria-label="용어 검색" placeholder="약어, 뜻, 발음으로 검색" autocomplete="off" autocapitalize="off" spellcheck="false"></div></header>
 <nav id="wnav" data-v="words" aria-label="분야와 가리기"><div class="w"><div class="nm no-js"><label for="nm0">다 보기</label><label for="nm1">영어 가리기</label><label for="nm2">뜻 가리기</label></div>
-<div class="jump" id="jump"><a href="#oral" class="key">구술 연습</a><a href="#dept" class="key">진료부서</a><a href="#fac" class="key">병원 주요시설</a><a href="#gen">일반 병원 용어</a><a href="#sym">증상</a><a href="#chart">차팅 용어</a><a href="#care">간호처치</a><a href="#item">병동물품</a><a href="#inj">주사</a><a href="#test">검사</a><a href="#body">해부학</a><a href="#root">어원 조각</a><a href="#mix">헷갈리는 약어</a></div><div class="modes js-only" role="group" aria-label="가리기">
-<button data-m="all" aria-pressed="true">다 보기</button><button data-m="en" aria-pressed="false">영어 가리기</button><button data-m="ko" aria-pressed="false">뜻 가리기</button></div>
+<div class="jump" id="jump"><a href="#oral" class="key">구술 연습</a><a href="#dept" class="key">진료부서</a><a href="#fac" class="key">병원 주요시설</a><a href="#gen">일반 병원 용어</a><a href="#sym">증상</a><a href="#chart">차팅 용어</a><a href="#care">간호처치</a><a href="#item">병동물품</a><a href="#inj">주사</a><a href="#test">검사</a><a href="#body">해부학</a><a href="#root">어원 조각</a><a href="#mix">헷갈리는 약어</a></div><div class="wbar js-only"><button id="catb" aria-haspopup="dialog"><b></b><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="sw" id="cv" role="switch" aria-checked="false"><span>가리고 외우기</span><i></i></button></div>
+<div class="modes js-only" id="side" role="group" aria-label="가릴 쪽" hidden><button data-m="ko" aria-pressed="false">뜻 가리기</button><button data-m="en" aria-pressed="false">영어 가리기</button></div>
 </div></nav>
 <style>
 main{padding-bottom:64px}
@@ -146,6 +146,28 @@ main{padding-bottom:28px}section{padding-top:20px}html.js:not([data-tab=words]) 
 #wb{position:absolute;top:6px;left:calc(50% + 8px);min-width:20px;padding:0 5px;border-radius:10px;background:#d6281a;color:#fff;font-size:13px;line-height:20px;text-align:center;font-weight:700}#wb:empty{display:none}
 @media(min-width:760px){#oral{max-width:640px;margin:auto}}
 </style>
+<style>
+/* 단어장 */
+html.js #jump,html.js #sub{display:none}html.js #hero{width:62px;top:-8px}html.js header{padding-block:13px}html.js #find{margin-top:10px;height:46px}
+.wbar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding-block:8px}
+#catb{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 10px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:start}#catb b{font-size:17px;line-height:1.25}#catb small{font-size:14px;color:var(--sub);white-space:nowrap}#catb svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#cv{flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:0;border:0;background:none;font-size:15px}#cv i{width:44px;height:26px}#cv i::after{width:20px;height:20px}#cv[aria-checked=true] i::after{transform:translateX(18px)}
+#side{padding-block:0 8px}
+#cats{width:100%;max-width:640px;max-height:86dvh;margin:auto auto 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));border:0;border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink);overflow:auto}#cats::backdrop{background:rgba(10,14,36,.55)}
+.cth{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.cth h2{margin:0;font-size:20px}#ctx{min-height:44px;padding:0 4px;border:0;background:none;color:var(--blue);font-weight:700}
+#ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ctl button{min-height:60px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:start;font-size:16px;font-weight:700;line-height:1.3}#ctl small{display:block;font-size:14px;font-weight:400;color:var(--sub)}#ctl small b{color:var(--red)}#ctl [aria-pressed=true]{background:var(--head);border-color:var(--head);color:#fff}#ctl [aria-pressed=true] small,#ctl [aria-pressed=true] small b{color:#fff}
+.wtop{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--sub)}#allo{flex:none;min-height:44px;padding:0;border:0;background:none;color:var(--blue);font-weight:700;font-size:15px}
+#list section{padding-top:0}#list:not(.find) .g>h2{display:none}#list.find .g{padding-top:14px}#list.find .g>h2{font-size:18px}#list .tip{margin:0 0 4px;padding:8px 12px;font-size:14px}
+.r{grid-template-columns:minmax(0,1fr) 40px 40px;gap:0;padding:5px 0;align-items:center}
+.m{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1px 10px;align-items:center;align-content:center;min-height:52px;padding:3px 6px 3px 0;border:0;background:none;text-align:start;width:100%;border-radius:6px}
+.m strong{font-size:18px;line-height:1.3}.m .k{font-size:17px}.m .d{grid-column:1/3;display:flex;gap:4px;align-items:center;font-size:14px;line-height:1.4;color:var(--sub)}.m .d>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m .d svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.open .d svg{transform:rotate(180deg)}.open .d>span,.nx .d>span{white-space:normal}
+.r .sp{width:40px;height:44px;padding:0;border:0;background:none;visibility:hidden}html.voice .r .sp[data-y]{visibility:visible}.r .sp .spk{display:block;width:22px;height:22px;margin:auto}.r .s{width:40px}
+.x{grid-column:1/-1;margin:2px 0 6px;padding:8px 12px;border-radius:8px;background:var(--pale);font-size:15px;line-height:1.5}.x p{margin:0}.x b{color:var(--red);margin-right:4px}.x p+p{margin-top:2px;color:var(--blue)}.r:not(.open) .x{display:none}
+.cv{display:none;align-items:center;justify-content:center;min-height:34px;border:1px dashed #8a90a8;border-radius:8px;background:var(--line);color:var(--ink);font-size:14px}
+.cov.hk .k,.cov.he .e,.cov.he .d{display:none}.cov.hk .cvk,.cov.he .cve{display:flex}.cov.he .cve{min-height:44px}html.voice .cov.he .sp[data-y]{visibility:hidden}.cov .d svg,.cv0 .d svg{display:none}
+</style>
+<dialog id="cats" aria-labelledby="cth"><div class="cth"><h2 id="cth">분야 고르기</h2><button id="ctx">닫기</button></div><div id="ctl"></div></dialog>
 <main class="w"><section id="oral"><details id="cfg" class="js-only" data-v="practice"><summary><span id="cfgt"></span><b>설정</b></summary><div class="cfgin">
 <p class="lb" id="l1">어떤 문제를 풀까요?</p><div id="range" role="group" aria-labelledby="l1"><button data-r="key" aria-pressed="true">시험 중요</button><button data-r="all" aria-pressed="false">전체</button><button data-r="pair" aria-pressed="false">헷갈리는 짝</button><button data-r="wrong" aria-pressed="false">오답 <span id="wn">0</span></button><button data-r="star" aria-pressed="false">별표 <span id="n">0</span></button></div>
 <button class="sw" id="ls" role="switch" aria-checked="false"><span>질문을 소리로 듣기<small>글자 대신 음성으로 물어봐요</small></span><i></i></button><button id="cfgx" class="main">이대로 풀기</button></div></details>
@@ -715,22 +737,29 @@ const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],nor
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let sv={s:[],m:'all'};try{sv={...sv,...JSON.parse(localStorage.getItem('medterms')||'{}')}}catch(e){}
 const S=new Set(sv.s),W=sv.w||{};let disp=sv.d==='listen'?'listen':'text',mode=sv.m,cat=sv.c||'dept',tab='practice';
-const save=()=>{try{localStorage.setItem('medterms',JSON.stringify({s:[...S],m:mode,w:W,d:disp,c:cat}))}catch(e){}};
-$('#jump').innerHTML=D.map(d=>`<button data-c="${d[0]}">${d[1]}</button>`).join('')+'<button data-c="root">어원 조각</button><button data-c="mix">헷갈리는 약어</button>';
+const save=()=>{try{localStorage.setItem('medterms',JSON.stringify({s:[...S],m:mode,w:W,d:disp,c:cat,o:allo}))}catch(e){}};
 // 영어로 읽을 문장: 대문자 약어는 한 글자씩, 그다음 원어
 const SAY={'HBsAg':'H B S antigen','HBsAb':'H B S antibody','Chest PA':'chest P A','sub-ICU':'sub I C U','Na/K/Ca':'sodium, potassium, calcium','Fe/Cl':'iron, chloride','CBC & diff':'C B C. complete blood cell count, and differential','Stool OB & parasite':'stool occult blood, and parasite','mes, knife':'knife','puspan':'pus pan','epistaxis':'epistaxis. nasal bleeding','bed sore':'bed sore. ulcer','hip':'hip. buttock','AST/ALT':'A S T, A L T','Oph, EYE':'ophthalmology. eye','skin test, AST':'skin test. A S T','영상의학과':''};
 const eng=(e,f)=>{if(e in SAY)return SAY[e];const a=e.split(', ').filter(x=>/^[A-Z&\/.]{1,7}$/.test(x)&&!/^(SONO|URO)$/.test(x)).map(x=>x.replace(/\//g,',').replace(/&/g,' and ').replace(/([A-Z])\.?(?=[A-Z])/g,'$1 '));
 const w=f||(a.length?'':e);return [...a,w].filter(x=>x&&!/[가-힣]/.test(x)).join('. ').replace(/\s*\([^a-z]*\)/g,'').replace(/[()]/g,' ').replace(/\//g,', ')};
 const spk=$('#ear svg').outerHTML;
-$('#list').innerHTML=D.map(([id,name,key,tip,t])=>{const L=t.split('\n');return `<section id="${id}" class="g"><h2>${name}<small>${L.length}개</small>${key?'<b>시험 중요</b>':''}</h2>${tip?`<p class="tip">${tip}</p>`:''}<div class="rows">`+L.map(l=>{const [k,e,f='',p='',n='']=l.split('|').map(esc),i=id+':'+k,on=S.has(i),pp=p||P[l.split('|')[0].replace(/^/,id+':')]||'';
-return `<div class="r" data-i="${i}" data-q="${norm(k+e)} ${norm(f)} ${norm(pp)}"><button class="c e"><strong>${e}${eng(...l.split('|').slice(1,3))?spk:''}</strong>${f?`<span>${f}</span>`:''}${pp?`<span>${pp}</span>`:''}</button><button class="c k"><strong>${k}</strong></button><button class="s" aria-label="별표: ${k}" aria-pressed="${on}">${on?'★':'☆'}</button>${O[id+':'+l.split('|')[0]]?`<em class="o"><b>어원</b> ${esc(O[id+':'+l.split('|')[0]])}</em>`:''}${n?`<em>${n}</em>`:''}</div>`}).join('')+'</div></section>'}).join('');
+const dn='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+$('#list').innerHTML='<div class="wtop"><span id="wtip"></span><button id="allo" aria-pressed="false"></button></div>'+D.map(([id,name,key,tip,t])=>{const L=t.split('\n');return `<section id="${id}" class="g"><h2>${name}<small></small></h2>${tip?`<p class="tip">${tip}</p>`:''}<div class="rows">`+L.map(l=>{const R=l.split('|'),[k,e,f='',p='',n='']=R.map(esc),i=id+':'+k,on=S.has(i),pp=p||P[id+':'+R[0]]||'',o=O[id+':'+R[0]],d=[f,pp].filter(Boolean).join(' · '),more=o||n;
+return `<div class="r${more?'':' nx'}" data-i="${i}" data-q="${norm(k+e)} ${norm(f)} ${norm(pp)}"><button class="m"><strong class="e">${e}</strong><span class="cv cve">눌러서 보기</span><strong class="k">${k}</strong><span class="cv cvk">눌러서 보기</span>${d||more?`<span class="d"><span>${d||'어원'}</span>${more?dn:''}</span>`:''}</button><button class="sp"${eng(R[1],R[2])?' data-y':''} aria-label="${e} 발음 듣기">${spk}</button><button class="s" aria-label="별표: ${k}" aria-pressed="${on}">${on?'★':'☆'}</button>${more?`<div class="x">${o?`<p><b>어원</b>${esc(o)}</p>`:''}${n?`<p>${n}</p>`:''}</div>`:''}</div>`}).join('')+'</div></section>'}).join('');
+const CN=Object.fromEntries([...D.map(d=>[d[0],[d[1],d[4].split('\n').length,d[2]]]),['root',['어원 조각',$$('#root .pairs>*').length,0]],['mix',['헷갈리는 약어',$$('#mix .pairs>*').length,0]]]);
+$('#ctl').innerHTML=Object.entries(CN).map(([i,[n,c,k]])=>`<button data-c="${i}">${n}<small>${c}개${k?' · <b>시험 중요</b>':''}</small></button>`).join('');
 const star=(i,on)=>{on?S.add(i):S.delete(i);const s=$$('.r').find(r=>r.dataset.i===i).querySelector('.s');s.textContent=on?'★':'☆';s.setAttribute('aria-pressed',on);save();stars()};
-const cover=()=>{$$('.modes [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
-$$('.c').forEach(c=>{const h=mode==='en'&&c.matches('.e')||mode==='ko'&&c.matches('.k');c.classList.toggle('hid',h);h?c.setAttribute('aria-label','가려진 답, 눌러서 보기'):c.removeAttribute('aria-label')})};
-const filter=()=>{const q=norm($('#find').value);let n=0;
-$$('.g').forEach(g=>{let m=0;g.querySelectorAll('.r').forEach(r=>{const ok=!q||r.dataset.q.includes(q);r.hidden=!ok;m+=ok});g.hidden=q?!m:g.id!==cat;n+=m;const t=g.querySelector('.tip');if(t)t.hidden=!!q});
-['root','mix'].forEach(i=>$('#'+i).hidden=!!q||cat!==i);$('#none').hidden=n>0;$('#none').textContent=n?'':'찾는 용어가 없어요. 약어나 뜻의 일부만 입력해 보세요.';
-$$('#jump button').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.c===cat))};
+let allo=!!sv.o,side=mode==='en'?'en':'ko';
+const row=r=>{const c=r.classList.contains('cov'),m=r.querySelector('.m');if(r.matches('.nx')&&mode==='all')m.removeAttribute('aria-expanded');else m.setAttribute('aria-expanded',mode==='all'?r.classList.contains('open'):!c);
+c?m.setAttribute('aria-label',(mode==='ko'?r.querySelector('.e').textContent+', 뜻':r.querySelector('.k').textContent+', 영어')+' 가려짐, 눌러서 보기'):m.removeAttribute('aria-label')};
+const cover=()=>{const on=mode!=='all';$('#cv').setAttribute('aria-checked',on);$('#side').hidden=!on;$$('#side button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+$('#allo').hidden=on;$('#allo').textContent=allo?'어원 모두 접기':'어원 모두 보기';$('#allo').setAttribute('aria-pressed',allo);$('#wtip').textContent=on?'칸을 누르면 답과 어원이 나와요':'단어를 누르면 어원이 나와요';
+$$('.r').forEach(r=>{r.classList.toggle('cov',on);r.classList.toggle('cv0',on);r.classList.toggle('hk',mode==='ko');r.classList.toggle('he',mode==='en');r.classList.toggle('open',!on&&allo);row(r)})};
+const filter=()=>{const q=norm($('#find').value);let n=0;$('#list').classList.toggle('find',!!q);
+$$('.g').forEach(g=>{let m=0;g.querySelectorAll('.r').forEach(r=>{const ok=!q||r.dataset.q.includes(q);r.hidden=!ok;m+=ok});g.hidden=q?!m:g.id!==cat;n+=m;g.querySelector('h2 small').textContent=m+'개';const t=g.querySelector('.tip');if(t)t.hidden=!!q});
+['root','mix'].forEach(i=>$('#'+i).hidden=!!q||cat!==i);const w=q||cat!=='root'&&cat!=='mix';$('.wtop').hidden=!w||!!q&&!n;$('#cv').hidden=!w;$('#side').hidden=!w||mode==='all';$('#none').hidden=!q||n>0;$('#none').textContent=q&&!n?'찾는 용어가 없어요. 약어나 뜻의 일부만 입력해 보세요.':'';
+$('#catb b').textContent=q?'검색 결과':CN[cat][0];$('#catb small').textContent=(q?n:CN[cat][1])+'개';$('#catb').setAttribute('aria-label',(q?'검색 결과 ':CN[cat][0]+' ')+(q?n:CN[cat][1])+'개, 분야 고르기');
+$$('#ctl button').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.c===cat))};
 // 발음 듣기: 기기의 영어 음성 → 없으면 Claude 음성
 let tts=null,utt=null;const SY=self.speechSynthesis&&self.SpeechSynthesisUtterance?self.speechSynthesis:null;
 const byT=Object.fromEntries(T.map(t=>[t.id,t]));
@@ -750,13 +779,17 @@ u.onerror=x=>{if(u===utt&&!['canceled','interrupted'].includes(x.error))claude()
 if(SY)SY.getVoices();
 if(self.claude&&self.claude.use)self.claude.use('tts').then(t=>{if(t){tts=t;voiceOn();aid()}}).catch(()=>{});
 $('#ear').onclick=()=>cur&&speak(cur.t);
-$('#list').addEventListener('click',e=>{const c=e.target.closest('.c'),s=e.target.closest('.s');
-if(c&&c.matches('.e')&&mode!=='en')speak(byT[c.parentNode.dataset.i]);
-if(c&&(mode==='en'&&c.matches('.e')||mode==='ko'&&c.matches('.k'))){const h=c.classList.toggle('hid');h?c.setAttribute('aria-label','가려진 답, 눌러서 보기'):c.removeAttribute('aria-label')}
-if(s){const i=s.parentNode.dataset.i;star(i,!S.has(i))}});
-$$('.modes [data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;cover();save()});
+$('#list').addEventListener('click',e=>{const r=e.target.closest('.r');if(!r)return;
+if(e.target.closest('.s'))return star(r.dataset.i,!S.has(r.dataset.i));
+if(e.target.closest('.sp'))return speak(byT[r.dataset.i]);
+if(!e.target.closest('.m'))return;
+if(mode==='all'){if(!r.matches('.nx'))r.classList.toggle('open')}else r.classList.toggle('open',!r.classList.toggle('cov'));row(r)});
+$('#cv').onclick=()=>{mode=mode==='all'?side:'all';cover();save()};
+$$('#side button').forEach(b=>b.onclick=()=>{side=mode=b.dataset.m;cover();save()});
+$('#allo').onclick=()=>{allo=!allo;cover();save()};
 $('#find').oninput=filter;
-$('#jump').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$('#find').value='';filter();save();b.scrollIntoView({block:'nearest',inline:'center'});const y=$('#wnav').offsetTop;if(scrollY>y)scrollTo(0,y)};
+$('#catb').onclick=()=>$('#cats').showModal();$('#ctx').onclick=()=>$('#cats').close();
+$('#cats').onclick=e=>{if(e.target===e.currentTarget)return $('#cats').close();const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;$('#find').value='';cover();filter();save();$('#cats').close();const y=$('#wnav').offsetTop;if(scrollY>y)scrollTo(0,y)};
 const plain=s=>s.replace(/\s*\([^)]*\)\s*/g,' ').trim()||s;
 /*GRADE*/
 // 채점: 말한 문장을 소리 단위(자모)로 바꿔 정답과 비교한다. 다른 용어에 더 가까우면 오답이다
