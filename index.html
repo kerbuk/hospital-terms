@@ -134,7 +134,7 @@ main{padding-bottom:28px}section{padding-top:20px}html.js:not([data-tab=words]) 
 #oral .card{margin-top:0}
 .lb{margin:14px 0 6px;font-size:15px;font-weight:700}.lb:first-child{margin-top:0}
 #cfg{border:1px solid var(--line);border-radius:12px;margin-bottom:12px}#cfg summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 14px;min-height:48px;list-style:none;font-size:15px}#cfg summary::-webkit-details-marker{display:none}#cfg summary b{color:var(--blue)}
-.cfgin{padding:4px 14px 14px}#oral .sw{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:8px 14px;min-height:60px;text-align:start;font-weight:700}.sw small{display:block;font-size:14px;font-weight:400;color:var(--sub)}.sw i{flex:none;width:50px;height:30px;border-radius:15px;background:#8a90a8;position:relative;transition:background .15s}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}.sw[aria-checked=true] i{background:#1b57c4}.sw[aria-checked=true] i::after{transform:translateX(20px)}#oral #hb{min-height:44px;padding:0 16px;margin:12px 8px 0 0}.cfgin .lb{padding:0;margin:14px 0 6px;color:var(--ink);font-size:15px}.cfgin .lb:first-child{margin-top:4px}html.js:not([data-tab=words]) #sub{display:none}html.js:not([data-tab=words]) #hero{width:62px;top:-8px}html.js:not([data-tab=words]) header{padding-block:13px}#quiz #stg{height:clamp(112px,16vh,190px)}#mh{min-height:0}#mh:empty{margin:0 0 8px}#oral .card{padding-block:14px}#oral #ear,#oral #qs,#oral #peek{min-height:44px}#oral #cfgx{margin-top:14px}#hint{margin:0}#range{grid-template-columns:repeat(6,minmax(0,1fr))}#range button{grid-column:span 2}#range button:nth-child(n+4){grid-column:span 3}
+.cfgin{padding:4px 14px 14px}#oral .sw{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:8px 14px;min-height:60px;text-align:start;font-weight:700}.sw small{display:block;font-size:14px;font-weight:400;color:var(--sub)}.sw i{flex:none;width:50px;height:30px;border-radius:15px;background:#8a90a8;position:relative;transition:background .15s}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}.sw[aria-checked=true] i{background:#1b57c4}.sw[aria-checked=true] i::after{transform:translateX(20px)}#oral #hb,#oral #peek{min-height:44px;padding:0 16px;margin:12px 8px 0 0}.cfgin .lb{padding:0;margin:14px 0 6px;color:var(--ink);font-size:15px}.cfgin .lb:first-child{margin-top:4px}html.js:not([data-tab=words]) #sub{display:none}html.js:not([data-tab=words]) #hero{width:62px;top:-8px}html.js:not([data-tab=words]) header{padding-block:13px}#quiz #stg{height:clamp(112px,16vh,190px)}#mh{min-height:0}#mh:empty{margin:0 0 8px}#oral .card{padding-block:14px}#oral #ear,#oral #qs,#oral #peek{min-height:44px}#oral #cfgx{margin-top:14px}#hint{margin:0}#range{grid-template-columns:repeat(6,minmax(0,1fr))}#range button{grid-column:span 2}#range button:nth-child(n+4){grid-column:span 3}
 #pg{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:10px}#pg i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
 .seg{margin-bottom:0}#rv{margin-bottom:14px}#xs .xh{margin-top:14px}
 #note{margin:0}#oral #sredo{min-height:48px}.empty{padding:28px 0;text-align:center}.empty img{height:170px;width:auto}.empty p{margin:10px 0 0;font-size:17px}
@@ -810,7 +810,7 @@ const count=n=>{const p={3:'three',2:'two',1:'point'}[n];if(!p||now===p)return;c
 const pose=p=>{++run;clear();set(p)};
 const home=e=>{$(e).append($('#stg'));fit()};
 setInterval(()=>{if(now==='idle'&&!still()){set('idle_c');setTimeout(()=>{if(now==='idle_c')set('idle')},130)}},2800);
-set('idle');fit();return{play,count,pose,home}})();
+set('idle');fit();return{play,count,pose,home,fit}})();
 // 구술 연습: 뜻을 묻거나 용어를 묻는 두 방향을 섞는다
 let range='key',Q=[],cur=null,total=0,okN=0,done=false,examOn=false,via='',timer=0;
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-44032;return w+(c>=0&&c<11172?(c%28?a:b):b)};
@@ -971,7 +971,7 @@ const TT={words:['병원 의학용어 암기장','영어를 누르면 발음을 
 function tabTo(t,first){if(!TT[t])t='practice';if(t===tab&&!first)return;pos[tab]=scrollY;if(!first){stopMic();hush()}
 if(t==='practice'&&examOn)examOff();tab=t;document.documentElement.dataset.tab=t;$('#ttl').textContent=TT[t][0];$('#sub').textContent=TT[t][1];
 $$('#tabs a').forEach(a=>a.dataset.t===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-if(t==='exam'&&!examOn)examOpen();if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);scrollTo(0,pos[t]||0)}
+if(t==='exam'&&!examOn)examOpen();if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);D2.fit();scrollTo(0,pos[t]||0)}
 $('#tabs').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();tabTo(a.dataset.t)}};
 addEventListener('hashchange',()=>tabTo(location.hash.slice(1)));
 document.documentElement.classList.add('js');voiceOn();cover();filter();begin();tabTo(location.hash.slice(1),true);
