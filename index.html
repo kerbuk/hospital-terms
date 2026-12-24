@@ -698,13 +698,19 @@ $('#root').hidden=$('#mix').hidden=$('#oral').hidden=!!q||only;$('#none').hidden
 // 발음 듣기: 기기의 영어 음성 → 없으면 Claude 음성
 let tts=null,utt=null;const SY=self.speechSynthesis&&self.SpeechSynthesisUtterance?self.speechSynthesis:null;
 const byT=Object.fromEntries(T.map(t=>[t.id,t]));
+// 첫소리가 잘리지 않게: 들리지 않는 아주 작은 소리로 스피커(블루투스 포함)를 먼저 깨우고, 잠깐 뒤에 읽는다
+let ac=null,acT=0,sayT=0;const rest=()=>{clearTimeout(acT);if(ac&&ac.state==='running')ac.suspend().catch(()=>{})};
+const wake=()=>{const AC=self.AudioContext||self.webkitAudioContext,warm=!!ac&&ac.state==='running';try{
+if(!ac&&AC){ac=new AC();const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0),n=ac.createBufferSource();for(let i=0;i<d.length;i++)d[i]=(Math.random()-.5)*.0004;n.buffer=b;n.loop=true;n.connect(ac.destination);n.start()}
+if(ac){if(!warm)ac.resume().catch(()=>{});clearTimeout(acT);acT=setTimeout(rest,30000)}}catch(e){}return warm?150:600};
+const later=f=>{clearTimeout(sayT);sayT=setTimeout(f,wake())};
 const voiceOn=()=>{document.documentElement.classList.toggle('voice',!!(SY||tts))};
 const noVoice=()=>{$('#eh').textContent='이 화면에서는 소리를 낼 수 없어요. 사파리나 크롬에서 열어 주세요'};
 const speak=(t)=>{const s=eng(t.e,t.f);if(!s)return;koU=null;stopMic();$('#eh').textContent='';
 const claude=()=>tts?tts.speak(s,{language:'en',rate:.85}).catch(x=>{if(!x||!['stopped','viewer_stopped','replaced','busy'].includes(x.code))noVoice()}):noVoice();
 if(!SY)return claude();const vs=SY.getVoices(),en=vs.filter(v=>/^en/i.test(v.lang));if(vs.length&&!en.length&&tts)return claude();
 SY.cancel();const u=utt=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=.85;const v=en.find(v=>/^en[-_]US/i.test(v.lang)&&v.localService)||en.find(v=>/^en[-_]US/i.test(v.lang))||en[0];if(v)u.voice=v;
-u.onerror=x=>{if(u===utt&&!['canceled','interrupted'].includes(x.error))claude()};SY.speak(u)};
+u.onerror=x=>{if(u===utt&&!['canceled','interrupted'].includes(x.error))claude()};later(()=>{if(u===utt)SY.speak(u)})};
 if(SY)SY.getVoices();
 if(self.claude&&self.claude.use)self.claude.use('tts').then(t=>{if(t){tts=t;voiceOn();aid()}}).catch(()=>{});
 $('#ear').onclick=()=>cur&&speak(cur.t);
@@ -782,11 +788,11 @@ const meta=()=>$('#om').textContent=cur?cur.t.name+' · 남은 문제 '+(Q.lengt
 const build=c=>{const a=c.t.p.split(', ').map(plain);c.ask=c.ko?plain(c.t.k):a[Math.floor(Math.random()*a.length)];c.q=c.ko?jo(c.ask,'은','는')+' 뭘까요?':jo(c.ask,'이','가')+' 뭐지요?';return c};
 const clue=(box,t)=>box.append(el('strong',t.e),...(t.f?[el('span',t.f)]:[]),el('span',t.p));
 // 질문을 한국어 음성으로 읽기
-let koU=null;const hush=()=>{koU=null;if(SY)SY.cancel();if(tts)try{const r=tts.stop();r&&r.catch&&r.catch(()=>{})}catch(e){}};
+let koU=null;const hush=()=>{koU=null;clearTimeout(sayT);if(SY)SY.cancel();if(tts)try{const r=tts.stop();r&&r.catch&&r.catch(()=>{})}catch(e){}};
 const sayKo=(s,end,fail)=>{hush();const id=koU={};let over=false;const fin=f=>{if(over||koU!==id)return;over=true;f()};
 const claude=()=>tts?tts.speak(s).then(()=>fin(end),()=>fin(fail)):fin(fail);
 if(!SY)return claude();const vs=SY.getVoices(),v=vs.find(v=>/^ko/i.test(v.lang));if(vs.length&&!v)return claude();
-const u=id.u=new SpeechSynthesisUtterance(s);u.lang='ko-KR';u.rate=.95;if(v)u.voice=v;u.onend=()=>fin(end);u.onerror=()=>{if(!over&&koU===id)claude()};SY.speak(u);setTimeout(()=>fin(end),3000+s.length*300)};
+const u=id.u=new SpeechSynthesisUtterance(s);u.lang='ko-KR';u.rate=.95;if(v)u.voice=v;u.onend=()=>fin(end);u.onerror=()=>{if(!over&&koU===id)claude()};later(()=>{if(koU!==id)return;SY.speak(u);setTimeout(()=>fin(end),3000+s.length*300)})};
 const aloud=()=>{if(!cur||done||disp!=='listen')return;const c=cur;stopMic();c.heard=true;$('#eh').textContent='';sayKo(c.q,()=>{},()=>{c.peek=true;if(cur===c){aid();$('#eh').textContent='이 화면에서는 질문을 읽어 줄 수 없어 글자로 보여드려요'}});aid()};
 // 헷갈리는 짝: 같은 묶음은 이어서, 같은 방향으로 묻는다
 const PAIR=`dept:정형외과|fac:수술실
@@ -870,7 +876,7 @@ const stopMic=()=>{hear=false;if(dict&&dict.active())dict.stop().catch(()=>{});i
 const keyboard=()=>{via='key';$('#heard').focus();hint('키보드의 마이크 버튼을 누르고 말하세요. 맞으면 자동으로 채점돼요')};
 const failed=code=>{micUI(false);if(code==='stopped')return;if(code==='unavailable')dict=null;
 hint(code==='not_granted'||code==='not-allowed'||code==='service-not-allowed'?'마이크가 허용되지 않았어요. 답 칸을 누르고 키보드의 마이크로 말해 주세요':code==='no-speech'?'들리지 않았어요. 다시 눌러 말해 주세요':'지금은 이 버튼으로 들을 수 없어요. 답 칸을 누르고 키보드의 마이크로 말해 주세요')};
-const listen=()=>{if(!cur||done)return;hush();$('#heard').value='';settled='';
+const listen=()=>{if(!cur||done)return;hush();rest();$('#heard').value='';settled='';
 if(dict){via='mic';hint('');micUI(true);dict.start({language:'ko'}).then(()=>{hear=live}).catch(e=>failed(e&&e.code));return}
 if(SR){via='mic';hint('');const r=rec=new SR();r.lang='ko-KR';r.interimResults=true;
 r.onresult=e=>{if(r!==rec)return;$('#heard').value=[...e.results].map(x=>x[0].transcript).join(' ');if(e.results[e.results.length-1].isFinal)grade(false)};
