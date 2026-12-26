@@ -1,5 +1,5 @@
 // 온라인이면 항상 최신 파일을, 오프라인이면 저장해 둔 파일을 보여 준다
-const CACHE = 'medterms-v8';
+const CACHE = 'medterms-v9';
 const FILES = ['./', 'manifest.webmanifest', 'img/icon-180.png', 'img/icon-192.png',
   ...['boy', 'bust', 'idle', 'idle_c', 'iks_v', 'point', 'push', 'shock', 'squat', 'squat_c',
     'stop', 'three', 'thumb', 'two', 'x1'].map(n => `img/${n}.webp`)];

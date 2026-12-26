@@ -300,6 +300,9 @@ html[data-shape=dot] .cv i{display:none}html[data-shape=dot] .cv::before{content
 </style>
 <style>
 html{touch-action:pan-x pan-y}
+/* 무음 안내 */
+#mute{position:fixed;z-index:30;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:360px;margin:auto;padding:13px 16px;border-radius:14px;background:#f4f5fb;color:#171927;font-size:15px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 10px 30px rgba(10,14,36,.35);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s;pointer-events:none}#mute.on{opacity:1;visibility:visible;transform:none}
+:root[data-look=light] #mute{background:#1f2340;color:#fff}@media(prefers-reduced-motion:reduce){#mute{transition:none}}
 /* 화면 밝기 버튼 */
 html.nt *,html.nt *::before,html.nt *::after{transition:none!important}
 #look{position:absolute;right:74px;top:6px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--sub);display:grid;place-items:center}#look svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#look:active{background:var(--soft)}
@@ -340,7 +343,7 @@ html.js header h1{padding-right:104px;font-size:clamp(19px,6.4vw,26px)}@media(ma
 <section id="mix" data-v="words"><h2>헷갈리기 쉬운 약어</h2><div class="pairs">
 <p><b>OS</b> 정형외과 · <b>OR</b> 수술실</p><p><b>NS</b> 신경외과 · <b>NP</b> 정신의학과</p><p><b>PS</b> 성형외과 · <b>PD</b> 소아과</p><p><b>DR</b> 분만실 · <b>Dr</b> 의사</p><p><b>PT</b> 물리치료 · <b>pt</b> 환자</p><p><b>MN</b> 자정 · <b>MD</b> 정오, 낮번</p><p><b>IM</b> 내과 · <b>IM</b> 근육주사</p><p><b>BR</b> 안정 · <b>ABR</b> 절대안정</p><p><b>HbA1c</b> 당화혈색소 · <b>FBS</b> 공복혈당</p><p><b>HBsAg</b> B형간염 항원 · <b>HBsAb</b> 항체</p></div></section></main>
 <div id="fx" aria-hidden="true"></div>
-<nav id="tabs" class="js-only" aria-label="화면"><a href="#practice" data-t="practice"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M13 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a7 7 0 0 0 14 0M13 18v3"/></svg>연습</a><a href="#words" data-t="words"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M5 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5zM21 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>단어장</a><a href="#exam" data-t="exam"><svg viewBox="0 0 26 24" aria-hidden="true"><circle cx="13" cy="14" r="7.5"/><path d="M13 10v4l2.5 2M10.500 3h5"/></svg>시험</a><a href="#review" data-t="review"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M6 3h11l3 3v15H6zM10 9h6M10 13h6M10 17h3"/></svg>복습 <span id="wb"></span></a></nav>
+<div id="mute" class="js-only" role="status"></div><nav id="tabs" class="js-only" aria-label="화면"><a href="#practice" data-t="practice"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M13 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a7 7 0 0 0 14 0M13 18v3"/></svg>연습</a><a href="#words" data-t="words"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M5 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5zM21 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>단어장</a><a href="#exam" data-t="exam"><svg viewBox="0 0 26 24" aria-hidden="true"><circle cx="13" cy="14" r="7.5"/><path d="M13 10v4l2.5 2M10.500 3h5"/></svg>시험</a><a href="#review" data-t="review"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M6 3h11l3 3v15H6zM10 9h6M10 13h6M10 17h3"/></svg>복습 <span id="wb"></span></a></nav>
 <footer data-v="words"><div class="w">나눠 받은 의학용어 프린트를 옮긴 내용이에요. 보라색 글씨는 프린트와 다르거나 덧붙인 설명이에요. 어원은 외우기 쉽게 줄여서 풀었어요. 약어는 병원마다 다를 수 있으니 실습 병원의 표기를 따르세요. 한글 발음 중 일부는 프린트에 없어서 채워 넣은 것이라 병원에서 쓰는 발음과 조금 다를 수 있어요. 별표와 오답노트는 이 기기에만 저장돼요.</div></footer>
 <script>{
 // 한 줄 = 뜻 | 약어/용어 | 원어 | 발음 | 설명
@@ -919,14 +922,22 @@ $$('#ctl button').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.c===cat
 let tts=null,utt=null;const SY=self.speechSynthesis&&self.SpeechSynthesisUtterance?self.speechSynthesis:null;
 const byT=Object.fromEntries(T.map(t=>[t.id,t]));
 // 첫소리가 잘리지 않게: 들리지 않는 아주 작은 소리로 스피커(블루투스 포함)를 먼저 깨우고, 잠깐 뒤에 읽는다
-let ac=null,acT=0,sayT=0;const rest=()=>{clearTimeout(acT);if(ac&&ac.state==='running')ac.suspend().catch(()=>{})};
+let ac=null,acT=0,sayT=0,sg=null;const rest=()=>{clearTimeout(acT);if(sg){sg.disconnect();sg=null}if(ac&&ac.state==='running')ac.suspend().catch(()=>{})};
 const wake=()=>{const AC=self.AudioContext||self.webkitAudioContext,warm=!!ac&&ac.state==='running';try{
 if(!ac&&AC){ac=new AC();const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0),n=ac.createBufferSource();for(let i=0;i<d.length;i++)d[i]=(Math.random()-.5)*.0004;n.buffer=b;n.loop=true;n.connect(ac.destination);n.start()}
 if(ac){if(!warm)ac.resume().catch(()=>{});clearTimeout(acT);acT=setTimeout(rest,30000)}}catch(e){}return warm?150:600};
-const later=f=>{clearTimeout(sayT);sayT=setTimeout(f,wake())};
+let sfxT=0;const later=f=>{clearTimeout(sayT);sayT=setTimeout(f,Math.max(wake(),sfxT-Date.now()))};
+let muted=false,muT=0;const muteTip=()=>{if(muted||!self.matchMedia||!matchMedia('(pointer:coarse)').matches)return;muted=true;const m=$('#mute');m.textContent='소리가 안 들리면 무음 모드와 음량을 확인해 주세요';m.classList.add('on');muT=setTimeout(()=>m.classList.remove('on'),4500)};
+// 효과음: 파일 없이 짧은 음을 만들어 낸다. 정답은 올라가는 두 음, 5연속은 세 음, 오답은 낮고 부드러운 두 음
+const SFX={ok:['sine',.16,[784,0],[1047,.1]],go:['sine',.16,[784,0],[988,.09],[1319,.18]],no:['triangle',.15,[330,0],[247,.13]]};
+const sfx=k=>{wake();if(!ac)return;sfxT=Date.now()+600;const on=()=>{try{if(sg)sg.disconnect();const [w,v,...N]=SFX[k],t=ac.currentTime+.05;const g=sg=ac.createGain();g.gain.value=v;g.connect(ac.destination);
+N.forEach(([f,d])=>{const o=ac.createOscillator(),e=ac.createGain();o.type=w;o.frequency.value=f;e.gain.setValueAtTime(0,t+d);e.gain.linearRampToValueAtTime(1,t+d+.012);e.gain.exponentialRampToValueAtTime(.001,t+d+.3);o.connect(e);e.connect(g);o.start(t+d);o.stop(t+d+.32)})}catch(e){}};
+const at=Date.now();ac.resume().then(()=>{if(Date.now()-at<500)on()}).catch(()=>{})};
+// 휴대폰은 화면을 한 번 눌러야 소리를 낼 수 있어서, 첫 터치 때 준비해 둔다
+document.addEventListener('click',()=>{wake();clearTimeout(acT);acT=setTimeout(rest,1000)},{capture:true,once:true});
 const voiceOn=()=>{document.documentElement.classList.toggle('voice',!!(SY||tts))};
-const noVoice=()=>{$('#eh').textContent='이 화면에서는 소리를 낼 수 없어요. 사파리나 크롬에서 열어 주세요'};
-const speak=(t)=>{const s=eng(t.e,t.f);if(!s)return;koU=null;stopMic();$('#eh').textContent='';
+const noVoice=()=>{clearTimeout(muT);$('#mute').classList.remove('on');$('#eh').textContent='이 화면에서는 소리를 낼 수 없어요. 사파리나 크롬에서 열어 주세요'};
+const speak=(t)=>{const s=eng(t.e,t.f);if(!s)return;muteTip();koU=null;stopMic();$('#eh').textContent='';
 const claude=()=>tts?tts.speak(s,{language:'en',rate:.85}).catch(x=>{if(!x||!['stopped','viewer_stopped','replaced','busy'].includes(x.code))noVoice()}):noVoice();
 if(!SY)return claude();const vs=SY.getVoices(),en=vs.filter(v=>/^en/i.test(v.lang));if(vs.length&&!en.length&&tts)return claude();
 SY.cancel();const u=utt=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=.85;const v=en.find(v=>/^en[-_]US/i.test(v.lang)&&v.localService)||en.find(v=>/^en[-_]US/i.test(v.lang))||en[0];if(v)u.voice=v;
@@ -1026,7 +1037,7 @@ const build=c=>{const a=c.t.p.split(', ').map(plain);c.ask=c.ko?plain(c.t.k):a[M
 const clue=(box,t)=>box.append(el('strong',t.e),...(t.f?[el('span',t.f)]:[]),el('span',t.p));
 // 질문을 한국어 음성으로 읽기
 let koU=null;const hush=()=>{koU=null;clearTimeout(sayT);if(SY)SY.cancel();if(tts)try{const r=tts.stop();r&&r.catch&&r.catch(()=>{})}catch(e){}};
-const sayKo=(s,end,fail)=>{hush();const id=koU={};let over=false;const fin=f=>{if(over||koU!==id)return;over=true;f()};
+const sayKo=(s,end,fail)=>{hush();muteTip();const id=koU={};let over=false;const fin=f=>{if(over||koU!==id)return;over=true;f()};
 const claude=()=>tts?tts.speak(s).then(()=>fin(end),()=>fin(fail)):fin(fail);
 if(!SY)return claude();const vs=SY.getVoices(),v=vs.find(v=>/^ko/i.test(v.lang));if(vs.length&&!v)return claude();
 const u=id.u=new SpeechSynthesisUtterance(s);u.lang='ko-KR';u.rate=.95;if(v)u.voice=v;u.onend=()=>fin(end);u.onerror=()=>{if(!over&&koU===id)claude()};later(()=>{if(koU!==id)return;SY.speak(u);setTimeout(()=>fin(end),3000+s.length*300)})};
@@ -1120,7 +1131,7 @@ const unmark=()=>{if(cur.prev)W[cur.t.id]=cur.prev;else delete W[cur.t.id];save(
 const requeue=()=>{cur.back={t:cur.t,ko:cur.ko,g:cur.g};Q.splice(Math.min(4,Q.length),0,cur.back)};
 const grade=soft=>{if(!cur||done)return;const s=$('#heard').value.trim();if(!s){if(!soft)hint('답을 먼저 말하거나 입력해 주세요');return}
 const ok=judge(cur,s);if(!ok&&soft)return;done=true;clearTimeout(timer);stopMic();
-if(ok){okN++;mark('ok')}else{mark('x',s);requeue();$('#no').textContent='맞게 말했어요'}meta();cur.miss=!ok;reveal(ok);if(ok){cheer();D2.play(streak%5===0?'go':'ok')}else{was=streak;streak=0;$('#oa').prepend(el('span',NAY[Math.floor(Math.random()*NAY.length)],'nay'));D2.play('no')}};
+if(ok){okN++;mark('ok')}else{mark('x',s);requeue();$('#no').textContent='맞게 말했어요'}meta();cur.miss=!ok;reveal(ok);if(ok){cheer();sfx(streak%5===0?'go':'ok');D2.play(streak%5===0?'go':'ok')}else{was=streak;streak=0;sfx('no');$('#oa').prepend(el('span',NAY[Math.floor(Math.random()*NAY.length)],'nay'));D2.play('no')}};
 // 마이크: 암기장 화면의 받아쓰기 → 브라우저 음성 인식(파일로 열었을 때) → 휴대폰 키보드 마이크
 let dict=null,rec=null,live=false,hear=false,settled='';
 const framed=(()=>{try{return self!==top||!!self.claude}catch(e){return true}})();
@@ -1162,7 +1173,7 @@ const tick=()=>{const left=ms-(Date.now()-t0);if(left<=0)return xshow(true);if(l
 if(xset.d==='listen'){$('#xq').textContent='질문을 듣고 답하세요';$('#xc').textContent='질문이 끝나면 시간이 시작돼요';sayKo(c.q,run,()=>{if(cur===c){$('#xq').textContent=c.q;run()}})}else{$('#xq').textContent=c.q;run()}};
 const xshow=late=>{if(done)return;done=true;xstop();hush();D2.pose('idle');const t=cur.t;$('#xq').textContent=cur.q;$('#xc').textContent=late?'시간 끝! 시간 안에 답했나요?':'';$('#xk').hidden=true;$('#xj').hidden=false;
 $('#xa').append(el('strong',cur.ko?t.p:t.k),el('span',t.e+(t.f?' · '+t.f:'')),...(t.o?[el('span','어원: '+t.o)]:[]))};
-const xmark=ok=>{if(!done||!examOn)return;mark(ok?'ok':'x');xres.push({t:cur.t,ok});if(++xi<X.length)return xask();
+const xmark=ok=>{if(!done||!examOn)return;sfx(ok?'ok':'no');mark(ok?'ok':'x');xres.push({t:cur.t,ok});if(++xi<X.length)return xask();
 cur=null;part('xz');D2.home('#xh2');const n=xres.length,g=xres.filter(r=>r.ok).length,z=$('#xz'),by={};z.textContent='';xres.forEach(r=>{const o=by[r.t.name]||(by[r.t.name]=[0,0]);o[1]++;o[0]+=r.ok});
 z.append(el('p',Math.round(g/n*100)+'점','big'),el('p',n+'문제 중 '+g+'개 · '+(g===n?'🏆 만점이에요!':g>=n*.8?'🎓 합격 냄새가 솔솔 나요':g>=n*.5?'💪 조금만 더 하면 돼요':'🌱 오답부터 천천히 다시 봐요')));
 const ent=Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]);if(ent.length>1||g<n)z.append(el('p',g<n?'약한 분야부터 보여드려요':'분야별 결과'));
