@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#131526" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#131526" media="(prefers-color-scheme:dark)">
 <meta name="description" content="도덕지랖과 함께 외우는 병원 의학용어. 구술 연습, 모의시험, 오답노트.">
 <meta property="og:title" content="병원 의학용어 암기장"><meta property="og:description" content="도덕지랖이 물어보는 의학용어 구술 연습">
@@ -299,6 +299,7 @@ html[data-shape=dot] .cv i{display:none}html[data-shape=dot] .cv::before{content
 /*TUNE*/
 </style>
 <style>
+html{touch-action:pan-x pan-y}
 /* 화면 밝기 버튼 */
 html.nt *,html.nt *::before,html.nt *::after{transition:none!important}
 #look{position:absolute;right:74px;top:6px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--sub);display:grid;place-items:center}#look svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#look:active{background:var(--soft)}
@@ -938,7 +939,7 @@ if(e.target.closest('.s'))return star(r.dataset.i,!S.has(r.dataset.i));
 if(e.target.closest('.sp'))return speak(byT[r.dataset.i]);
 if(!e.target.closest('.m'))return;
 const go=slide(r);if(mode==='all'){if(!r.matches('.nx'))r.classList.toggle('open')}else{const o=!r.classList.toggle('cov');r.classList.toggle('open',o);$$('.r.now').forEach(n=>n.classList.remove('now'));r.classList.toggle('now',o);count()}row(r);go()});
-document.addEventListener('touchstart',()=>{},{passive:true});
+document.addEventListener('touchstart',()=>{},{passive:true});document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
 $('#cv').onclick=()=>{mode=mode==='all'?side:'all';cover();save()};
 $$('#side button').forEach(b=>b.onclick=()=>{side=mode=b.dataset.m;cover();save()});
 $('#allo').onclick=()=>{allo=!allo;cover();save()};
